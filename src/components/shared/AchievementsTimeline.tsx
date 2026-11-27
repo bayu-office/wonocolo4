@@ -165,7 +165,7 @@ export function AchievementsTimeline({
                 </div>
 
                 {/* Timeline Entries */}
-                <div className="relative space-y-6 border-l-2 border-navy-200 pl-6 lg:col-span-9 lg:pl-8">
+                <div className="relative ml-2 space-y-6 border-l-2 border-navy-200 pl-6 lg:col-span-9 lg:ml-0 lg:pl-8">
                   {items.map((item, idx) => (
                     <motion.article
                       key={item.id}

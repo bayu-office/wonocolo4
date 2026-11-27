@@ -53,20 +53,20 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-navy-100 bg-white">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex min-w-0 shrink-0 items-center gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <Image
               src="/Logo-Sekolah.ico"
               alt={`Logo ${siteConfig.shortName}`}
-              width={38}
-              height={38}
-              className="size-9.5 shrink-0 object-contain"
+              width={36}
+              height={36}
+              className="size-9 shrink-0 object-contain"
               priority
             />
-            <div className="hidden min-w-0 sm:block">
-              <span className="block truncate text-sm font-extrabold tracking-tight text-navy-950">
+            <div className="min-w-0">
+              <span className="block truncate text-xs font-extrabold tracking-tight text-navy-950 sm:text-sm">
                 {siteConfig.shortName}
               </span>
-              <span className="block truncate text-[11px] font-medium text-navy-500">
+              <span className="block truncate text-[10px] font-medium text-navy-500 sm:text-[11px]">
                 Taman, Sidoarjo
               </span>
             </div>
