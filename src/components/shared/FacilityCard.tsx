@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Flag, Goal, Volleyball, DoorOpen, Monitor, Users, Boxes } from "lucide-react";
 import type { Facility } from "@/types/database";
 import { BaseCard } from "@/components/ui/BaseCard";
@@ -16,17 +17,28 @@ export function FacilityCard({ facility }: { facility: Facility }) {
   const Icon = iconMap[facility.icon_name as keyof typeof iconMap] ?? Boxes;
 
   return (
-    <BaseCard className="p-6">
-      <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy-700">
-          <Icon className="size-6" aria-hidden />
-        </span>
-        <div>
-          <h3 className="text-lg font-semibold text-navy-900">
-            {facility.name}
-          </h3>
-          <p className="mt-1 text-sm text-navy-900/60">
-            {facility.quantity} {facility.quantity === 1 ? "unit" : "unit"}
+    <BaseCard className="overflow-hidden">
+      {facility.photo_url && (
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-50">
+          <Image
+            src={facility.photo_url}
+            alt={facility.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
+        </div>
+      )}
+      <div className="flex items-start gap-4 p-5">
+        {!facility.photo_url && (
+          <span className="grid size-11 shrink-0 place-items-center rounded-md bg-navy-50 text-navy-700">
+            <Icon className="size-5" aria-hidden />
+          </span>
+        )}
+        <div className="min-w-0">
+          <h3 className="text-base font-bold text-navy-950">{facility.name}</h3>
+          <p className="mt-1 text-xs font-medium text-navy-500 tabular-nums">
+            {facility.quantity} unit
           </p>
         </div>
       </div>

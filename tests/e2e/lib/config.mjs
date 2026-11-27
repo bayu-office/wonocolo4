@@ -21,8 +21,8 @@ export const NOT_FOUND_PROBES = [
 ];
 
 export const VERIFIED_SCHOOL_FACTS = {
-  name: "SEKOLAH DASAR NEGERI 4 WONOCOLO",
-  shortName: "SDN 4 WONOCOLO",
+  name: "SD NEGERI WONOCOLO 4",
+  shortName: "SDN WONOCOLO 4",
   address:
     "Jl. Raya St. No.7 No 321, Wonocolo, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257",
   principalName: "Dheni Oktareni, S.Pd.SD",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProgramBySlug } from "@/lib/supabase/queries";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 
@@ -11,7 +12,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const program = await getProgramBySlug(slug);
-  return { title: program?.title ?? "Program" };
+  if (!program) return { title: "Program Akademik" };
+
+  return buildPageMetadata({
+    title: program.title,
+    description: program.summary,
+    path: `/akademik/${program.slug}`,
+  });
 }
 
 export default async function ProgramDetailPage({
@@ -24,12 +31,22 @@ export default async function ProgramDetailPage({
 
   if (!program) notFound();
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Program Akademik", path: "/akademik" },
+    { name: program.title, path: `/akademik/${program.slug}` },
+  ]);
+
   return (
     <SectionWrapper
       eyebrow="Program Akademik"
       title={program.title}
       description={program.summary}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-3xl">
         <Badge tone="blue">Akademik</Badge>
         {program.schedule && (

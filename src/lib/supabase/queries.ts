@@ -1,4 +1,4 @@
-import { cache } from "react";
+﻿import { cache } from "react";
 import type {
   Achievement,
   AchievementCategory,
@@ -6,6 +6,8 @@ import type {
   ArticleCategory,
   Facility,
   FacilityCategory,
+  GalleryItem,
+  GalleryMediaType,
   PpidCategory,
   PpidDocument,
   Program,
@@ -54,6 +56,42 @@ export const getTeachers = cache(
       }
 
       const ordered = query.order("display_order", { ascending: true });
+      const finalQuery =
+        options?.limit && options.limit > 0
+          ? ordered.limit(options.limit)
+          : ordered;
+
+      const { data, error } = await finalQuery;
+      if (error || !data) return [];
+      return data;
+    } catch {
+      return [];
+    }
+  },
+);
+
+export const getGalleryItems = cache(
+  async (options?: {
+    mediaType?: GalleryMediaType;
+    featuredOnly?: boolean;
+    limit?: number;
+  }): Promise<GalleryItem[]> => {
+    const supabase = createPublicClient();
+    if (!supabase) return [];
+
+    try {
+      let query = supabase.from("gallery_items").select("*");
+
+      if (options?.mediaType) {
+        query = query.eq("media_type", options.mediaType);
+      }
+      if (options?.featuredOnly) {
+        query = query.eq("is_featured", true);
+      }
+
+      const ordered = query
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: false });
       const finalQuery =
         options?.limit && options.limit > 0
           ? ordered.limit(options.limit)

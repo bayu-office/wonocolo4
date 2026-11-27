@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getArticleBySlug } from "@/lib/supabase/queries";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 
@@ -12,7 +17,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  return { title: article?.title ?? "Berita" };
+  if (!article) return { title: "Berita Tidak Ditemukan" };
+
+  return buildPageMetadata({
+    title: article.title,
+    description: article.excerpt,
+    path: `/berita/${article.slug}`,
+    image: article.cover_image_url ?? undefined,
+    type: "article",
+    publishedTime: article.published_at,
+    modifiedTime: article.updated_at || article.published_at,
+  });
 }
 
 export default async function ArticleDetailPage({
@@ -25,8 +40,23 @@ export default async function ArticleDetailPage({
 
   if (!article) notFound();
 
+  const articleJsonLd = buildArticleJsonLd(article);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Berita", path: "/berita" },
+    { name: article.title, path: `/berita/${article.slug}` },
+  ]);
+
   return (
     <SectionWrapper eyebrow="Berita" title={article.title} description={article.excerpt}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-3xl">
         {article.cover_image_url && (
           <div className="relative aspect-video overflow-hidden rounded-2xl border border-navy-100">
@@ -48,7 +78,7 @@ export default async function ArticleDetailPage({
               year: "numeric",
             })}
           </span>
-          <span className="text-sm text-navy-900/50">· {article.author_name}</span>
+          <span className="text-sm text-navy-900/50">&middot; {article.author_name}</span>
         </div>
         <div className="mt-6 space-y-4 text-sm leading-relaxed text-navy-900/70">
           {article.content.split("\n").map((paragraph, i) =>

@@ -14,8 +14,8 @@ const supabase = createClient(url, serviceKey);
 async function main() {
   const { error: profileError } = await supabase.from("school_profile").upsert(
     {
-      name: "SEKOLAH DASAR NEGERI 4 WONOCOLO",
-      short_name: "SDN 4 WONOCOLO",
+      name: "SD NEGERI WONOCOLO 4",
+      short_name: "SDN WONOCOLO 4",
       address:
         "Jl. Raya St. No.7 No 321, Wonocolo, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257",
       principal_name: "Dheni Oktareni, S.Pd.SD",

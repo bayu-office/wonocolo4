@@ -24,9 +24,9 @@ export const primaryNav: NavItem[] = [
     ],
   },
   { label: "Prestasi", href: "/prestasi" },
+  { label: "Galeri", href: "/galeri" },
   { label: "Berita", href: "/berita" },
   { label: "PPID", href: "/ppid" },
-  { label: "Kontak", href: "/kontak" },
 ];
 
 export const footerColumns = [
@@ -49,6 +49,7 @@ export const footerColumns = [
   {
     title: "Informasi",
     links: [
+      { label: "Galeri Foto & Video", href: "/galeri" },
       { label: "Berita & Kegiatan", href: "/berita" },
       { label: "PPID", href: "/ppid" },
       { label: "Hubungi Kami", href: "/kontak" },

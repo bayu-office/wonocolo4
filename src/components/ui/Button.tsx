@@ -30,7 +30,7 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200 cursor-pointer",
+    "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-200 cursor-pointer",
     disabled && "pointer-events-none opacity-50",
     variants[variant],
     sizes[size],

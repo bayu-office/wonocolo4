@@ -1,5 +1,5 @@
-# Nama sekolah : SEKOLAH DASAR NEGERI 4 WONOCOLO
-# Nama Pendek sekolah : SDN 4 WONOCOLO
+# Nama sekolah : SD NEGERI WONOCOLO 4
+# Nama Pendek sekolah : SDN WONOCOLO 4
 # Alamat Sekolah :  Jl. Raya St. No.7 No 321, Wonocolo, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257
 # Nama Kepala Sekolah : Dheni Oktareni, S.Pd.SD
 

@@ -37,26 +37,16 @@ export function SectionWrapper({
     >
       <Container>
         {(eyebrow || number || title || description) && (
-          <div className="mb-10 md:mb-14">
+          <div className="mb-10 border-b border-navy-100 pb-8 md:mb-12">
             {(eyebrow || number) && (
-              <div className="mb-3 flex items-center gap-3">
+              <div className="mb-2 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider">
                 {number && (
-                  <span
-                    className={cn(
-                      "text-sm font-semibold",
-                      isDark ? "text-navy-200" : "text-navy-600",
-                    )}
-                  >
+                  <span className={isDark ? "text-amber-300" : "text-amber-700"}>
                     {number}
                   </span>
                 )}
                 {eyebrow && (
-                  <span
-                    className={cn(
-                      "text-xs font-semibold uppercase tracking-widest",
-                      isDark ? "text-navy-200" : "text-navy-600",
-                    )}
-                  >
+                  <span className={isDark ? "text-navy-200" : "text-navy-600"}>
                     {eyebrow}
                   </span>
                 )}
@@ -65,8 +55,8 @@ export function SectionWrapper({
             {title && (
               <h2
                 className={cn(
-                  "text-3xl font-bold leading-tight text-balance md:text-5xl",
-                  isDark ? "text-white" : "text-navy-900",
+                  "font-serif text-3xl font-bold leading-tight tracking-tight text-balance md:text-4xl",
+                  isDark ? "text-white" : "text-navy-950",
                 )}
               >
                 {title}
@@ -75,8 +65,8 @@ export function SectionWrapper({
             {description && (
               <p
                 className={cn(
-                  "mt-4 max-w-2xl text-base leading-relaxed",
-                  isDark ? "text-navy-200" : "text-navy-700",
+                  "mt-3 max-w-2xl text-base leading-relaxed",
+                  isDark ? "text-navy-200" : "text-navy-600",
                 )}
               >
                 {description}

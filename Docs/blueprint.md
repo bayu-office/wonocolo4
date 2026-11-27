@@ -1,6 +1,6 @@
-# TECHNICAL BLUEPRINT: WEBSITE SDN 4 WONOCOLO
+# TECHNICAL BLUEPRINT: WEBSITE SD NEGERI WONOCOLO 4
 
-Dokumen ini adalah cetak biru teknis resmi untuk pengembangan sistem website SDN 4 Wonocolo berbasis Next.js App Router, Tailwind CSS v4, Supabase, dan Vercel dengan estetika **Nestoria Navy-White**. Arsitektur ini dirancang dengan prinsip **Single Source of Truth (SSOT)** dan **Separation of Concerns (SoC)**, sehingga perubahan tema global, bentuk komponen kartu, maupun layout dapat dilakukan dari satu titik konfigurasi terpusat.
+Dokumen ini adalah cetak biru teknis resmi untuk pengembangan sistem website SD Negeri Wonocolo 4 berbasis Next.js App Router, Tailwind CSS v4, Supabase, dan Vercel dengan estetika **Nestoria Navy-White**. Arsitektur ini dirancang dengan prinsip **Single Source of Truth (SSOT)** dan **Separation of Concerns (SoC)**, sehingga perubahan tema global, bentuk komponen kartu, maupun layout dapat dilakukan dari satu titik konfigurasi terpusat.
 
 ---
 

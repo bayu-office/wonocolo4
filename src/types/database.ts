@@ -15,6 +15,7 @@ export type PpidCategory =
   | "informasi_berkala"
   | "informasi_serta_merta"
   | "informasi_setiap_saat";
+export type GalleryMediaType = "foto" | "video";
 
 export type SchoolProfile = {
   id: string;
@@ -228,6 +229,32 @@ export type PpidDocumentInsert = {
   created_at?: string;
 };
 
+export type GalleryItem = {
+  id: string;
+  title: string;
+  caption: string | null;
+  media_type: GalleryMediaType;
+  media_url: string;
+  thumbnail_url: string | null;
+  category: string | null;
+  is_featured: boolean;
+  display_order: number;
+  created_at: string;
+};
+
+export type GalleryItemInsert = {
+  id?: string;
+  title: string;
+  caption?: string | null;
+  media_type?: GalleryMediaType;
+  media_url: string;
+  thumbnail_url?: string | null;
+  category?: string | null;
+  is_featured?: boolean;
+  display_order?: number;
+  created_at?: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -273,6 +300,12 @@ export type Database = {
         Update: Partial<PpidDocument>;
         Relationships: [];
       };
+      gallery_items: {
+        Row: GalleryItem;
+        Insert: GalleryItemInsert;
+        Update: Partial<GalleryItem>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -285,6 +318,7 @@ export type Database = {
       article_status: ArticleStatus;
       article_category: ArticleCategory;
       ppid_category: PpidCategory;
+      gallery_media_type: GalleryMediaType;
     };
     CompositeTypes: Record<string, never>;
   };

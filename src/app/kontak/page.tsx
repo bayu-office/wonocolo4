@@ -1,52 +1,70 @@
 import type { Metadata } from "next";
-import { MapPin, Mail, Phone } from "lucide-react";
+import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 import { getSchoolProfile } from "@/lib/supabase/queries";
 import { siteConfig } from "@/config/site.config";
 import { formatWhatsAppUrl } from "@/lib/utils";
-import { SectionWrapper } from "@/components/layout/SectionWrapper";
+import { AnimatedWrapper } from "@/components/ui/AnimatedWrapper";
+import { ContactHub } from "@/components/shared/ContactHub";
 
-export const metadata: Metadata = { title: "Hubungi Kami" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Hubungi Kami",
+  description:
+    "Alamat lengkap, nomor telepon (031) 788956, Instagram, TikTok, dan peta lokasi SD Negeri Wonocolo 4, Taman, Kabupaten Sidoarjo.",
+  path: "/kontak",
+});
 
 export default async function KontakPage() {
   const profile = await getSchoolProfile();
-  const wa = formatWhatsAppUrl(profile.whatsapp ?? siteConfig.contact.whatsapp);
+  const waLabel = profile.whatsapp ?? siteConfig.contact.whatsapp;
+  const waUrl = formatWhatsAppUrl(waLabel);
   const email = profile.email ?? siteConfig.contact.email;
+  const phone = profile.phone ?? siteConfig.contact.phone;
+  const instagramUrl =
+    profile.social_media?.instagram || siteConfig.contact.instagram;
+  const tiktokUrl = siteConfig.contact.tiktok;
+  const youtubeUrl =
+    profile.social_media?.youtube || siteConfig.contact.youtube;
 
   return (
-    <SectionWrapper eyebrow="Kontak" title="Hubungi Kami" description="Informasi kontak resmi SDN 4 Wonocolo.">
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-4 rounded-2xl border border-navy-100 bg-white p-8">
-          <div className="flex items-start gap-3">
-            <MapPin className="mt-0.5 size-5 shrink-0 text-navy-500" aria-hidden />
-            <p className="text-sm leading-relaxed text-navy-900/70">{profile.address}</p>
-          </div>
-          {email && (
-            <div className="flex items-center gap-3">
-              <Mail className="size-5 shrink-0 text-navy-500" aria-hidden />
-              <a href={`mailto:${email}`} className="text-sm text-navy-700 hover:underline">{email}</a>
-            </div>
-          )}
-          {wa && (
-            <div className="flex items-center gap-3">
-              <Phone className="size-5 shrink-0 text-navy-500" aria-hidden />
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="text-sm text-navy-700 hover:underline">
-                {profile.whatsapp ?? siteConfig.contact.whatsapp}
-              </a>
-            </div>
-          )}
-        </div>
+    <>
+      <section className="bg-navy-950 py-14 text-white md:py-18">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedWrapper immediate>
+            <nav aria-label="Breadcrumb" className="text-xs font-medium text-navy-300">
+              <Link href="/" className="hover:text-white">
+                Beranda
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-amber-300">Hubungi Kami</span>
+            </nav>
 
-        {profile.maps_embed_url && (
-          <div className="overflow-hidden rounded-2xl border border-navy-100 bg-white">
-            <iframe
-              src={profile.maps_embed_url}
-              title="Lokasi SDN 4 Wonocolo"
-              className="h-full min-h-72 w-full"
-              loading="lazy"
-            />
-          </div>
-        )}
-      </div>
-    </SectionWrapper>
+            <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
+              Hubungi SD Negeri Wonocolo 4
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-200">
+              Saluran komunikasi resmi, telepon kantor, peta lokasi, dan media
+              sosial sekolah untuk orang tua, wali murid, serta masyarakat.
+            </p>
+          </AnimatedWrapper>
+        </div>
+      </section>
+
+      <section className="bg-background py-14 md:py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ContactHub
+            address={profile.address}
+            phone={phone}
+            whatsappUrl={waUrl}
+            whatsappLabel={waLabel}
+            email={email}
+            instagramUrl={instagramUrl}
+            tiktokUrl={tiktokUrl}
+            youtubeUrl={youtubeUrl}
+            mapsEmbedUrl={profile.maps_embed_url}
+          />
+        </div>
+      </section>
+    </>
   );
 }

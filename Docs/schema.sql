@@ -1,5 +1,5 @@
 -- ==============================================================================
--- DATABASE SCHEMA: SDN 4 WONOCOLO
+-- DATABASE SCHEMA: SD NEGERI WONOCOLO 4
 -- Stack: Supabase (PostgreSQL 15) + Next.js App Router
 -- ==============================================================================
 
@@ -11,8 +11,8 @@ create extension if not exists "uuid-ossp";
 -- ------------------------------------------------------------------------------
 create table if not exists public.school_profile (
     id uuid primary key default uuid_generate_v4(),
-    name text not null default 'SEKOLAH DASAR NEGERI 4 WONOCOLO',
-    short_name text not null default 'SDN 4 WONOCOLO',
+    name text not null default 'SD NEGERI WONOCOLO 4',
+    short_name text not null default 'SDN WONOCOLO 4',
     address text not null,
     principal_name text not null,
     principal_nip text,
@@ -165,7 +165,7 @@ create table if not exists public.articles (
     excerpt text not null,
     content text not null,
     cover_image_url text,
-    author_name text default 'Humas SDN 4 Wonocolo',
+    author_name text default 'Humas SD Negeri Wonocolo 4',
     status article_status default 'published',
     published_at timestamp with time zone default now(),
     created_at timestamp with time zone default now(),
@@ -263,8 +263,8 @@ insert into public.school_profile (
     total_staff,
     total_students
 ) values (
-    'SEKOLAH DASAR NEGERI 4 WONOCOLO',
-    'SDN 4 WONOCOLO',
+    'SD NEGERI WONOCOLO 4',
+    'SDN WONOCOLO 4',
     'Jl. Raya St. No.7 No 321, Wonocolo, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257',
     'Dheni Oktareni, S.Pd.SD',
     47,
@@ -288,3 +288,53 @@ insert into public.facilities (name, category, quantity, is_highlighted) values
 ('Meja & Kursi Guru', 'kelas', 6, false),
 ('Meja & Kursi Siswa', 'kelas', 180, false)
 on conflict do nothing;
+
+-- ------------------------------------------------------------------------------
+-- 10. GALERI FOTO & VIDEO (Foto via Supabase Storage bucket, Video via YouTube)
+-- ------------------------------------------------------------------------------
+do $$ begin
+  create type gallery_media_type as enum ('foto', 'video');
+exception
+  when duplicate_object then null;
+end $$;
+
+create table if not exists public.gallery_items (
+    id uuid primary key default uuid_generate_v4(),
+    title text not null,
+    caption text,
+    media_type gallery_media_type not null default 'foto',
+    media_url text not null,
+    thumbnail_url text,
+    category text default 'Kegiatan',
+    is_featured boolean default false,
+    display_order integer default 0,
+    created_at timestamp with time zone default now()
+);
+
+alter table public.gallery_items enable row level security;
+
+drop policy if exists "Allow public read gallery_items" on public.gallery_items;
+create policy "Allow public read gallery_items" on public.gallery_items for select using (true);
+
+drop policy if exists "Allow admin all gallery_items" on public.gallery_items;
+create policy "Allow admin all gallery_items" on public.gallery_items for all to authenticated using (true);
+
+-- Supabase Storage Bucket: gallery (public read, authenticated upload/delete)
+insert into storage.buckets (id, name, public)
+values ('gallery', 'gallery', true)
+on conflict (id) do nothing;
+
+drop policy if exists "Public read gallery bucket" on storage.objects;
+create policy "Public read gallery bucket"
+on storage.objects for select
+using (bucket_id = 'gallery');
+
+drop policy if exists "Authenticated upload gallery bucket" on storage.objects;
+create policy "Authenticated upload gallery bucket"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'gallery');
+
+drop policy if exists "Authenticated delete gallery bucket" on storage.objects;
+create policy "Authenticated delete gallery bucket"
+on storage.objects for delete to authenticated
+using (bucket_id = 'gallery');

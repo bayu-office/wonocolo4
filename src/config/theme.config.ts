@@ -1,11 +1,11 @@
 export const siteTheme = {
   card: {
-    baseStyle: "nestoria",
-    borderRadius: "rounded-2xl",
+    baseStyle: "editorial",
+    borderRadius: "rounded-lg",
     borderWidth: "border",
-    borderColor: "border-navy-100",
-    shadow: "shadow-[0_1px_3px_rgba(10,27,42,0.06)] hover:shadow-[0_8px_24px_rgba(10,27,42,0.10)]",
-    transition: "transition-all duration-300 ease-out",
+    borderColor: "border-navy-200/80",
+    shadow: "shadow-none hover:border-navy-300",
+    transition: "transition-colors duration-200 ease-out",
   },
   layout: {
     containerMaxWidth: "max-w-7xl",
@@ -20,7 +20,7 @@ export const siteTheme = {
     staggerDelay: 0.08,
   },
   typography: {
-    headingFont: "font-sans",
+    headingFont: "font-serif",
     bodyFont: "font-sans",
   },
 } as const;

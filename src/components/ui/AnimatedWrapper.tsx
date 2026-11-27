@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { siteTheme } from "@/config/theme.config";
 import type { AnimatedWrapperProps } from "@/types/components";
 
@@ -11,23 +11,16 @@ export function AnimatedWrapper({
   immediate = false,
   as = "div",
 }: AnimatedWrapperProps) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   const MotionTag = motion[as];
 
   if (immediate) {
     return (
       <MotionTag
         className={className}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: siteTheme.motion.durationFast,
+          duration: 0.45,
           ease: siteTheme.motion.easing,
           delay,
         }}
@@ -40,11 +33,11 @@ export function AnimatedWrapper({
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{
-        duration: siteTheme.motion.durationMedium,
+        duration: 0.55,
         ease: siteTheme.motion.easing,
         delay,
       }}

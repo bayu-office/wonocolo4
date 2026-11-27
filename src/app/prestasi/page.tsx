@@ -1,41 +1,82 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 import { getAchievements } from "@/lib/supabase/queries";
 import { dummyAchievements } from "@/lib/data/dummy";
-import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { Badge } from "@/components/ui/Badge";
+import { AnimatedWrapper } from "@/components/ui/AnimatedWrapper";
+import { AchievementsTimeline } from "@/components/shared/AchievementsTimeline";
 
-export const metadata: Metadata = { title: "Prestasi" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Prestasi Siswa & Sekolah",
+  description:
+    "Daftar prestasi akademik dan non-akademik peserta didik SD Negeri Wonocolo 4.",
+  path: "/prestasi",
+});
 
 export default async function PrestasiPage() {
   const achievements = await getAchievements();
-  const showAchievements = achievements.length > 0 ? achievements : dummyAchievements;
+  const showAchievements =
+    achievements.length > 0 ? achievements : dummyAchievements;
+
+  const academicCount = showAchievements.filter(
+    (a) => a.category === "akademik",
+  ).length;
+  const nonAcademicCount = showAchievements.filter(
+    (a) => a.category === "non_akademik",
+  ).length;
 
   return (
-    <SectionWrapper eyebrow="Prestasi" title="Prestasi Siswa & Sekolah" description="Daftar capaian peserta didik dan sekolah.">
-      {showAchievements.length > 0 ? (
-        <ul className="space-y-4">
-          {showAchievements.map((achievement) => (
-            <li key={achievement.id} className="rounded-2xl border border-navy-100 bg-white p-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={achievement.category === "akademik" ? "blue" : "crimson"}>
-                  {achievement.category === "akademik" ? "Akademik" : "Non-Akademik"}
-                </Badge>
-                <Badge tone="amber">{achievement.level}</Badge>
-                <span className="text-sm text-navy-900/50">{achievement.year}</span>
+    <>
+      <section className="bg-navy-950 py-14 text-white md:py-20">
+        <div className="mx-auto grid w-full max-w-7xl items-end gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <AnimatedWrapper immediate className="lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="text-xs font-medium text-navy-300">
+              <Link href="/" className="hover:text-white">
+                Beranda
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-amber-300">Prestasi</span>
+            </nav>
+
+            <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
+              Rekam Jejak Prestasi
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-200">
+              Dokumentasi capaian siswa SD Negeri Wonocolo 4 dalam kompetisi
+              akademik, olahraga, dan seni di tingkat kecamatan hingga kabupaten.
+            </p>
+          </AnimatedWrapper>
+
+          <AnimatedWrapper immediate delay={0.08} className="lg:col-span-5">
+            <dl className="grid grid-cols-3 gap-4 rounded-lg border border-white/15 bg-white/5 p-5">
+              <div>
+                <dt className="text-xs text-navy-300">Total Capaian</dt>
+                <dd className="mt-1 text-2xl font-bold text-amber-300 tabular-nums">
+                  {showAchievements.length}
+                </dd>
               </div>
-              <h3 className="mt-3 text-xl font-semibold text-navy-900">{achievement.title}</h3>
-              <p className="mt-1 text-sm text-navy-900/70">
-                {achievement.recipient_name} — {achievement.rank}
-              </p>
-              {achievement.description && (
-                <p className="mt-2 text-sm leading-relaxed text-navy-900/60">{achievement.description}</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-navy-900/60">Data prestasi akan segera diperbarui oleh pihak sekolah.</p>
-      )}
-    </SectionWrapper>
+              <div>
+                <dt className="text-xs text-navy-300">Akademik</dt>
+                <dd className="mt-1 text-2xl font-bold text-white tabular-nums">
+                  {academicCount}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-navy-300">Non-Akademik</dt>
+                <dd className="mt-1 text-2xl font-bold text-white tabular-nums">
+                  {nonAcademicCount}
+                </dd>
+              </div>
+            </dl>
+          </AnimatedWrapper>
+        </div>
+      </section>
+
+      <section className="bg-background py-14 md:py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AchievementsTimeline achievements={showAchievements} />
+        </div>
+      </section>
+    </>
   );
 }
