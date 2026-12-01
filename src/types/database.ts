@@ -11,6 +11,7 @@ export type AchievementLevel =
   | "internasional";
 export type ArticleStatus = "draft" | "published";
 export type ArticleCategory = "berita" | "pengumuman" | "kegiatan";
+export type ArticleEditorialLevel = "primary" | "hot" | "highlight" | "normal";
 export type PpidCategory =
   | "informasi_berkala"
   | "informasi_serta_merta"
@@ -187,6 +188,7 @@ export type Article = {
   cover_image_url: string | null;
   author_name: string;
   status: ArticleStatus;
+  editorial_level?: ArticleEditorialLevel;
   published_at: string;
   created_at: string;
   updated_at: string;
@@ -202,6 +204,7 @@ export type ArticleInsert = {
   cover_image_url?: string | null;
   author_name?: string;
   status?: ArticleStatus;
+  editorial_level?: ArticleEditorialLevel;
   published_at?: string;
   created_at?: string;
   updated_at?: string;

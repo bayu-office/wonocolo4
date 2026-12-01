@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   Achievement,
   Article,
   Facility,
@@ -132,6 +132,7 @@ export const dummyArticles: Article[] = [
     cover_image_url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80",
     author_name: "Humas SD Negeri Wonocolo 4",
     status: "published",
+    editorial_level: "primary",
     published_at: "2026-11-20T08:00:00Z",
     created_at: "2026-11-20T08:00:00Z",
     updated_at: "2026-11-20T08:00:00Z",
@@ -146,6 +147,7 @@ export const dummyArticles: Article[] = [
     cover_image_url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80",
     author_name: "Humas SD Negeri Wonocolo 4",
     status: "published",
+    editorial_level: "hot",
     published_at: "2026-11-14T08:00:00Z",
     created_at: "2026-11-14T08:00:00Z",
     updated_at: "2026-11-14T08:00:00Z",
@@ -160,6 +162,7 @@ export const dummyArticles: Article[] = [
     cover_image_url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80",
     author_name: "Humas SD Negeri Wonocolo 4",
     status: "published",
+    editorial_level: "highlight",
     published_at: "2026-11-05T08:00:00Z",
     created_at: "2026-11-05T08:00:00Z",
     updated_at: "2026-11-05T08:00:00Z",
@@ -170,8 +173,8 @@ export const dummyTeachers: TeacherStaff[] = [
   {
     id: "t1",
     category: "kepala_sekolah",
-    full_name: "Dheni Oktareni, S.Pd.SD",
-    nip: "19781014 200501 2 012",
+    full_name: "Umi Alfiyah, S.Pd., M.Pd.",
+    nip: "19840603 201001 2 026",
     position: "Kepala Sekolah",
     subject: "Manajemen & Kepemimpinan Sekolah",
     photo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",

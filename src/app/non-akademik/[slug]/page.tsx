@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProgramBySlug } from "@/lib/supabase/queries";
+import { getProgramBySlug, getPrograms } from "@/lib/supabase/queries";
+import { dummyPrograms } from "@/lib/data/dummy";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { Badge } from "@/components/ui/Badge";
+import { ProgramDetailView } from "@/components/shared/ProgramDetailView";
 
 export async function generateMetadata({
   params,
@@ -11,7 +11,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const program = await getProgramBySlug(slug);
+  const program =
+    (await getProgramBySlug(slug)) ??
+    dummyPrograms.find((p) => p.slug === slug && p.type === "non_akademik");
+
   if (!program) return { title: "Program Non-Akademik" };
 
   return buildPageMetadata({
@@ -27,9 +30,22 @@ export default async function ProgramDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const program = await getProgramBySlug(slug);
+  const [dbProgram, dbPrograms] = await Promise.all([
+    getProgramBySlug(slug),
+    getPrograms("non_akademik"),
+  ]);
+
+  const program =
+    dbProgram ??
+    dummyPrograms.find((p) => p.slug === slug && p.type === "non_akademik");
 
   if (!program) notFound();
+
+  const pool =
+    dbPrograms.length > 0
+      ? dbPrograms
+      : dummyPrograms.filter((p) => p.type === "non_akademik");
+  const relatedPrograms = pool.filter((p) => p.slug !== program.slug);
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Beranda", path: "/" },
@@ -38,26 +54,12 @@ export default async function ProgramDetailPage({
   ]);
 
   return (
-    <SectionWrapper
-      eyebrow="Program Non-Akademik"
-      title={program.title}
-      description={program.summary}
-    >
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="max-w-3xl">
-        <Badge tone="crimson">Non-Akademik</Badge>
-        {program.schedule && (
-          <p className="mt-4 text-sm text-navy-900/70">Jadwal: {program.schedule}</p>
-        )}
-        <div className="mt-6 space-y-4 text-sm leading-relaxed text-navy-900/70">
-          {program.content.split("\n").map((paragraph, i) =>
-            paragraph.trim() ? <p key={i}>{paragraph}</p> : null,
-          )}
-        </div>
-      </div>
-    </SectionWrapper>
+      <ProgramDetailView program={program} relatedPrograms={relatedPrograms} />
+    </>
   );
 }

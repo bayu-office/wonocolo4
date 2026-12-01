@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import {
@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/Button";
 import { FacilityShowcase } from "@/components/shared/FacilityShowcase";
 import { AchievementPodium } from "@/components/shared/AchievementPodium";
 import { GalleryCoverflow } from "@/components/shared/GalleryCoverflow";
+import { RaporPendidikanMatrix } from "@/components/shared/RaporPendidikanMatrix";
 
 export default async function HomePage() {
   const [profile, programs, articles, achievements, teachers, gallery, facilities] =
@@ -214,7 +215,7 @@ export default async function HomePage() {
               <div>
                 <dt className="text-xs font-medium text-navy-500">Alamat</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-navy-800">
-                  Jl. Raya St. No.7 No 321, Wonocolo, Taman, Sidoarjo 61257
+                  {profile.address}
                 </dd>
               </div>
               <div>
@@ -232,6 +233,12 @@ export default async function HomePage() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+      {/* 2b. Capaian Mutu Rapor Pendidikan 2024 */}
+      <section className="border-t border-navy-200/60 bg-white py-14 md:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <RaporPendidikanMatrix />
         </div>
       </section>
       {/* 3. Tenaga Pendidik (Adaptive Composition) */}

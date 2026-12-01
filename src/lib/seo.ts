@@ -70,7 +70,7 @@ export function buildSchoolJsonLd(profile?: Pick<SchoolProfile, "name" | "short_
         description: siteConfig.description,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Jl. Raya St. No.7 No 321, Wonocolo",
+          streetAddress: "Jl. Stasiun No. 7, Wonocolo",
           addressLocality: "Taman",
           addressRegion: "Jawa Timur",
           postalCode: "61257",

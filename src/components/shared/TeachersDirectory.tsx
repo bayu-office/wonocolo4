@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
@@ -16,6 +16,32 @@ const filterOptions: { value: FilterValue; label: string }[] = [
   { value: "kepala_sekolah", label: "Kepala Sekolah" },
   { value: "guru", label: "Guru" },
   { value: "staff", label: "Staff" },
+];
+
+const hierarchySections: {
+  category: EmployeeCategory;
+  level: string;
+  title: string;
+  description: string;
+}[] = [
+  {
+    category: "kepala_sekolah",
+    level: "Level 1",
+    title: "Kepala Sekolah",
+    description: "Pimpinan tertinggi dan penanggung jawab manajemen satuan pendidikan.",
+  },
+  {
+    category: "guru",
+    level: "Level 2",
+    title: "Dewan Guru",
+    description: "Guru kelas dan guru mata pelajaran pengampu pembelajaran siswa.",
+  },
+  {
+    category: "staff",
+    level: "Level 3",
+    title: "Staff & Tenaga Kependidikan",
+    description: "Pengelola administrasi tata usaha, layanan TIK, dan pemeliharaan sekolah.",
+  },
 ];
 
 export function TeachersDirectory({ teachers }: { teachers: TeacherStaff[] }) {
@@ -55,6 +81,15 @@ export function TeachersDirectory({ teachers }: { teachers: TeacherStaff[] }) {
       );
     });
   }, [teachers, filter, query]);
+
+  const groupedSections = useMemo(() => {
+    return hierarchySections
+      .map((section) => ({
+        ...section,
+        members: filtered.filter((m) => m.category === section.category),
+      }))
+      .filter((section) => section.members.length > 0);
+  }, [filtered]);
 
   return (
     <div>
@@ -120,31 +155,79 @@ export function TeachersDirectory({ teachers }: { teachers: TeacherStaff[] }) {
         </div>
       </div>
 
-      {filtered.length > 0 ? (
-        <motion.div
-          layout
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((member, idx) => (
-              <motion.div
-                key={member.id}
-                layout
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                whileHover={{ y: -5, scale: 1.01 }}
-                transition={{
-                  duration: 0.28,
-                  delay: idx * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                <StaffCard member={member} onSelect={setSelected} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+      {groupedSections.length > 0 ? (
+        <div className="space-y-10">
+          {groupedSections.map((section, sectionIdx) => {
+            const isPrincipalSection = section.category === "kepala_sekolah";
+            const showConnector =
+              filter === "all" && sectionIdx < groupedSections.length - 1;
+
+            return (
+              <div key={section.category}>
+                <section aria-labelledby={`hierarchy-${section.category}`}>
+                  <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-navy-200/80 pb-3">
+                    <div>
+                      <span className="inline-block rounded bg-navy-950 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                        {section.level}
+                      </span>
+                      <h2
+                        id={`hierarchy-${section.category}`}
+                        className="mt-2 font-serif text-2xl font-bold text-navy-950"
+                      >
+                        {section.title}
+                      </h2>
+                      <p className="mt-0.5 text-sm text-navy-600">
+                        {section.description}
+                      </p>
+                    </div>
+                    <span className="rounded-md bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-800 tabular-nums">
+                      {section.members.length} orang
+                    </span>
+                  </div>
+
+                  <motion.div
+                    layout
+                    className={cn(
+                      "grid gap-6",
+                      isPrincipalSection && section.members.length === 1
+                        ? "mx-auto max-w-md"
+                        : "sm:grid-cols-2 lg:grid-cols-3",
+                    )}
+                  >
+                    <AnimatePresence mode="popLayout">
+                      {section.members.map((member, idx) => (
+                        <motion.div
+                          key={member.id}
+                          layout
+                          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                          whileHover={{ y: -5, scale: 1.01 }}
+                          transition={{
+                            duration: 0.28,
+                            delay: idx * 0.05,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                        >
+                          <StaffCard member={member} onSelect={setSelected} />
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </section>
+
+                {showConnector && (
+                  <div
+                    className="mt-8 flex justify-center"
+                    aria-hidden="true"
+                  >
+                    <div className="h-8 w-px bg-navy-300" />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       ) : (
         <div className="rounded-lg border border-dashed border-navy-200 bg-white p-10 text-center">
           <p className="text-sm font-medium text-navy-700">

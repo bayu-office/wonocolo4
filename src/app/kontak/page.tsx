@@ -10,7 +10,7 @@ import { ContactHub } from "@/components/shared/ContactHub";
 export const metadata: Metadata = buildPageMetadata({
   title: "Hubungi Kami",
   description:
-    "Alamat lengkap, nomor telepon (031) 788956, Instagram, TikTok, dan peta lokasi SD Negeri Wonocolo 4, Taman, Kabupaten Sidoarjo.",
+    "Alamat lengkap, nomor telepon (031) 7889563, Instagram, TikTok, dan peta lokasi SD Negeri Wonocolo 4, Taman, Kabupaten Sidoarjo.",
   path: "/kontak",
 });
 
