@@ -7,6 +7,8 @@ import { siteConfig } from "@/config/site.config";
 import { buildSchoolJsonLd } from "@/lib/seo";
 import "./globals.css";
 
+export const revalidate = 60;
+
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
