@@ -63,8 +63,8 @@ export const fallbackProfile: SchoolProfile = {
   name: siteConfig.name,
   short_name: siteConfig.shortName,
   address: siteConfig.address,
-  principal_name: "Umi Alfiyah, S.Pd., M.Pd.",
-  principal_nip: "19840603 201001 2 026",
+  principal_name: "Dheni Oktareni, S.Pd.SD",
+  principal_nip: "19831027 200801 2 005",
   principal_photo_url:
     "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80",
   principal_speech:

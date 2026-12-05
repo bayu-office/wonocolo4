@@ -173,8 +173,8 @@ export const dummyTeachers: TeacherStaff[] = [
   {
     id: "t1",
     category: "kepala_sekolah",
-    full_name: "Umi Alfiyah, S.Pd., M.Pd.",
-    nip: "19840603 201001 2 026",
+    full_name: "Dheni Oktareni, S.Pd.SD",
+    nip: "19831027 200801 2 005",
     position: "Kepala Sekolah",
     subject: "Manajemen & Kepemimpinan Sekolah",
     photo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",

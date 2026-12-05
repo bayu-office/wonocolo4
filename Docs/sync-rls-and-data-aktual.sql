@@ -59,8 +59,8 @@ VALUES (
   'SD NEGERI WONOCOLO 4',
   'SDN WONOCOLO 4',
   'Jl. Stasiun No. 7, Kelurahan Wonocolo, Kecamatan Taman, Kabupaten Sidoarjo, Provinsi Jawa Timur 61257',
-  'Umi Alfiyah, S.Pd., M.Pd.',
-  '19840603 201001 2 026',
+  'Dheni Oktareni, S.Pd.SD',
+  '19831027 200801 2 005',
   'Terwujudnya Peserta Didik yang Beriman dan Bertaqwa kepada Tuhan Yang Maha Esa, Berakhlak Mulia, Berprestasi, Berkebinekaan Global, serta Bergotong Royong.',
   ARRAY[
     'Mewujudkan peserta didik yang beriman dan bertaqwa kepada Tuhan Yang Maha Esa sesuai yang mereka imani.',
@@ -105,9 +105,8 @@ TRUNCATE TABLE public.teachers_staff;
 INSERT INTO public.teachers_staff (
   category, full_name, nip, position, subject, display_order, is_active
 ) VALUES
-  ('kepala_sekolah', 'Umi Alfiyah, S.Pd., M.Pd.', '19840603 201001 2 026', 'Kepala Sekolah', NULL, 1, true),
-  ('guru', 'Dheni Oktareni, S.Pd.SD', '19831027 200801 2 005', 'Guru Kelas V (Koordinator Kurikulum)', 'Guru Kelas V', 2, true),
-  ('guru', 'Khusnul Khotimah, S.Pd.', '19831119 202321 2 018', 'Guru Kelas I', 'Guru Kelas I', 3, true),
+  ('kepala_sekolah', 'Dheni Oktareni, S.Pd.SD', '19831027 200801 2 005', 'Kepala Sekolah', NULL, 1, true),
+  ('guru', 'Khusnul Khotimah, S.Pd.', '19831119 202321 2 018', 'Guru Kelas I', 'Guru Kelas I', 2, true),
   ('guru', 'Diyah Nur Farida, S.Pd.', '19900414 202321 2 046', 'Guru Kelas II / IV', 'Guru Kelas II / IV', 4, true),
   ('guru', 'Ahbayasab, S.Pd.SD', '19661201 200604 1 011', 'Guru Kelas III', 'Guru Kelas III', 5, true),
   ('guru', 'Titik Mariani, S.Pd.', '19770907 200701 2 011', 'Guru Kelas IV / V', 'Guru Kelas IV / V', 6, true),

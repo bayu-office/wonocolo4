@@ -31,25 +31,7 @@ export const getSchoolProfile = cache(async (): Promise<SchoolProfile> => {
       .maybeSingle();
 
     if (error || !data) return fallbackProfile;
-
-    // Hardcoded (>1 tahun): identitas, alamat, visi-misi, kontak & sosmed inti dari site.config.ts.
-    // Dinamis (<1 tahun / acak): pimpinan, sambutan, foto, dan statistik siswa/guru/staff dari Supabase.
-    return {
-      ...fallbackProfile,
-      id: data.id,
-      principal_name: data.principal_name || fallbackProfile.principal_name,
-      principal_nip: data.principal_nip ?? fallbackProfile.principal_nip,
-      principal_photo_url:
-        data.principal_photo_url ?? fallbackProfile.principal_photo_url,
-      principal_speech:
-        data.principal_speech ?? fallbackProfile.principal_speech,
-      total_students: data.total_students ?? fallbackProfile.total_students,
-      total_teachers: data.total_teachers ?? fallbackProfile.total_teachers,
-      total_staff: data.total_staff ?? fallbackProfile.total_staff,
-      whatsapp: data.whatsapp ?? fallbackProfile.whatsapp,
-      maps_embed_url: data.maps_embed_url ?? fallbackProfile.maps_embed_url,
-      updated_at: data.updated_at || fallbackProfile.updated_at,
-    };
+    return data;
   } catch {
     return fallbackProfile;
   }

@@ -34,8 +34,8 @@ Dokumen ini berisi seleksi data aktual yang relevan untuk ditampilkan di website
 
 | Field | Data Aktual | Sumber |
 | :--- | :--- | :--- |
-| **Kepala Sekolah** | **Umi Alfiyah, S.Pd., M.Pd.** | Maklumat Pelayanan (17 Juli 2026) & KSP 2024/2025 |
-| **NIP Kepala Sekolah** | `19840603 201001 2 026` | Maklumat Pelayanan & KSP 2024/2025 |
+| **Kepala Sekolah** | **Dheni Oktareni, S.Pd.SD** | Konfirmasi User & Excel Data Guru |
+| **NIP Kepala Sekolah** | `19831027 200801 2 005` | Excel Data Guru & SK Tim Pengembang Kurikulum |
 | **Jumlah Guru** | 9 Guru + 1 Kepala Sekolah (10 Pendidik) | KSP 2024/2025 (Tabel 1.2) |
 | **Jumlah Staff / Tendik** | 2 Orang (Tata Usaha & Penjaga Sekolah) | KSP 2024/2025 (Tabel 1.3) |
 | **Jumlah Siswa (TA 2024/2025)** | **86 Siswa** (38 Laki-laki, 48 Perempuan) | KSP 2024/2025 (Tabel 1.1) |
@@ -70,9 +70,8 @@ Data publik yang aman ditampilkan (Nama, NIP, Jabatan/Mapel, Status, Kualifikasi
 
 | No | Nama Lengkap | Jabatan / Bidang | NIP | Kategori Website |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Umi Alfiyah, S.Pd., M.Pd.** | Kepala Sekolah | `19840603 201001 2 026` | `kepala_sekolah` |
-| 2 | **Dheni Oktareni, S.Pd.SD** | Guru Kelas V (Koordinator Kurikulum) | `19831027 200801 2 005` | `guru` |
-| 3 | **Khusnul Khotimah, S.Pd.** | Guru Kelas I | `19831119 202321 2 018` | `guru` |
+| 1 | **Dheni Oktareni, S.Pd.SD** | Kepala Sekolah | `19831027 200801 2 005` | `kepala_sekolah` |
+| 2 | **Khusnul Khotimah, S.Pd.** | Guru Kelas I | `19831119 202321 2 018` | `guru` |
 | 4 | **Diyah Nur Farida, S.Pd.** | Guru Kelas II / IV | `19900414 202321 2 046` | `guru` |
 | 5 | **Ahbayasab, S.Pd.SD** | Guru Kelas III | `19661201 200604 1 011` | `guru` |
 | 6 | **Titik Mariani, S.Pd.** | Guru Kelas IV / V | `19770907 200701 2 011` | `guru` |
